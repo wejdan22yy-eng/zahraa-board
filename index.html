@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم زهراء الناطق</title>
+  <style>
+    :root {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #059669;
+      --success-dark: #047857;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: var(--success-dark);
+    }
+
+    .btn-soft {
+      background: #eef2ff;
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .sentence-strip {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .strip-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .strip-label {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .strip-words {
+      min-height: 78px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .strip-placeholder {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0 auto;
+    }
+
+    .strip-chip {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .strip-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 16px;
+    }
+
+    .pecs-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .pecs-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .pecs-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-visual {
+      width: 110px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    .voice-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: var(--success-dark);
+      font-weight: 700;
+    }
+
+    .step-num {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emotion-helper {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 2px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .emotion-helper h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: #9a3412;
+    }
+
+    .causes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .breathing-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .breath-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #34d399;
+      color: #064e3b;
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 4s ease-in-out, background-color 2s ease;
+    }
+
+    .breath-circle.expand {
+      transform: scale(1.32);
+      background: #6ee7b7;
+    }
+
+    .bathroom-progress {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .credit-card {
+      margin-top: 26px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      line-height: 1.85;
+      font-size: 0.98rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .rec-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+      .grid-board {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 class="brand-title">عالم زهراء الناطق</h1>
+      <p class="brand-sub">لوحة تواصل بصرية ناطقة باللغة العربية بنظام بيكس (PECS)</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-soft" onclick="openSettingsModal()">⚙️ ضبط الصوت وتسجيل المعلمة</button>
+      <button type="button" class="btn btn-success" onclick="exportEmbeddedHtml()">💾 حفظ وتصدير اللوحة بأصواتي المسجلة</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sentence-strip" aria-label="شريط الجملة">
+      <div class="strip-top">
+        <span class="strip-label">شريط الجملة التفاعلي</span>
+        <span id="recordedCountBadge" class="voice-badge">الأصوات المسجلة: ٠</span>
+      </div>
+      <div id="stripWords" class="strip-words">
+        <p class="strip-placeholder">اضغطي على البطاقات لتكوين جملة ونطقها معاً</p>
+      </div>
+      <div class="strip-controls">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="speakSentence()">🔊 انطق الجملة</button>
+          <button type="button" class="btn btn-danger" onclick="clearSentence()">🗑️ مسح الشريط</button>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="callTeacher()">🔔 نادي المعلمة</button>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام اللوحة">
+      <button type="button" id="tab-classroom" class="tab-btn active" onclick="switchTab('classroom')">١. الفصل الدراسي</button>
+      <button type="button" id="tab-emotions" class="tab-btn" onclick="switchTab('emotions')">٢. المشاعر والهدوء</button>
+      <button type="button" id="tab-bathroom" class="tab-btn" onclick="switchTab('bathroom')">٣. خطوات الحمام</button>
+    </nav>
+
+    <section id="panel-classroom">
+      <div id="classroomGrid" class="grid-board"></div>
+    </section>
+
+    <section id="panel-emotions" style="display:none;">
+      <div id="emotionsGrid" class="grid-board"></div>
+
+      <div class="emotion-helper">
+        <h3>لوحة معرفة السبب والتهدئة</h3>
+        <div id="causesGrid" class="causes-grid"></div>
+
+        <div class="breathing-box">
+          <strong>تمرين التنفس الهادئ</strong>
+          <div id="breathCircle" class="breath-circle">استعدي</div>
+          <p id="breathText" style="margin:6px 0 12px; font-weight:700;">تنفسي ببطء وهدوء</p>
+          <button type="button" class="btn btn-success" onclick="toggleBreathing()">🌬️ ابدئي التنفس الهادئ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-bathroom" style="display:none;">
+      <div class="bathroom-progress">
+        <strong id="bathroomStatusText">الخطوة الحالية: ١ من ٩</strong>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-soft" onclick="resetBathroomSteps()">↺ إعادة البدء</button>
+        </div>
+      </div>
+      <div id="bathroomGrid" class="grid-board"></div>
+    </section>
+
+    <footer class="credit-card">
+      <div><strong>مصممة خصيصاً لتلبي احتياجات الطالبة:</strong> زهراء محمد آل سويد</div>
+      <div><strong>مصممة من قبل المعلمة:</strong> وجدان عبدالرحمن الزهراني</div>
+      <div><strong>المدرسة:</strong> المتوسطة السادسة بالقطيف</div>
+      <div><strong>مديرة المدرسة:</strong> لطيفة عبدالله الدوسري</div>
+    </footer>
+  </main>
+
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modalTitle">⚙️ ضبط الصوت وتسجيل المعلمة</h2>
+        <button type="button" class="btn btn-soft" onclick="closeSettingsModal()">إغلاق</button>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label for="rateRange" style="font-weight:700; display:block; margin-bottom:6px;">
+          سرعة النطق الآلي البديل: <span id="rateValue">0.76</span>
+        </label>
+        <input id="rateRange" type="range" min="0.55" max="1.0" step="0.02" value="0.76" style="width:100%;" oninput="updateRate(this.value)" />
+      </div>
+
+      <div style="margin-bottom:16px; display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="testSampleVoice()">🔊 تجربة الصوت</button>
+        <button type="button" class="btn btn-success" onclick="exportEmbeddedHtml()">💾 حفظ وتصدير اللوحة بأصواتي المسجلة</button>
+      </div>
+
+      <div id="recorderList"></div>
+    </div>
+  </div>
+
+  <script id="embedded-recordings-data" type="application/json">{}</script>
+
+  <script>
+    const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]);
+    }
+
+    function makeSvg(innerSvg, bgColor = "#eff6ff") {
+      return `<svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="102" height="102" rx="18" fill="${bgColor}" stroke="#cbd5e1" stroke-width="2"/>${innerSvg}</svg>`;
+    }
+
+    const CLASSROOM_CARDS = [
+      {
+        id: "write",
+        label: "أكتب",
+        spoken: "أكتب",
+        svg: makeSvg(`<rect x="24" y="20" width="50" height="68" rx="6" fill="#ffffff" stroke="#334155" stroke-width="3"/><line x1="34" y1="36" x2="64" y2="36" stroke="#94a3b8" stroke-width="3"/><line x1="34" y1="50" x2="64" y2="50" stroke="#94a3b8" stroke-width="3"/><path d="M58 76 L84 32 L92 37 L66 81 L55 84 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>`, "#fefce8")
+      },
+      {
+        id: "draw",
+        label: "أرسم",
+        spoken: "أرسم",
+        svg: makeSvg(`<rect x="20" y="22" width="70" height="54" rx="8" fill="#ffffff" stroke="#334155" stroke-width="3"/><circle cx="42" cy="44" r="10" fill="#f87171"/><polygon points="56,64 70,42 84,64" fill="#34d399"/><circle cx="76" cy="34" r="6" fill="#fbbf24"/>`, "#fdf2f8")
+      },
+      {
+        id: "sit",
+        label: "أريد الجلوس",
+        spoken: "أريد الجلوس",
+        svg: makeSvg(`<path d="M34 26 V60 H68" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 60 V86 M66 60 V86" stroke="#1e40af" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="24" r="8" fill="#fbbf24"/>`, "#eff6ff")
+      },
+      {
+        id: "play",
+        label: "أريد اللعب",
+        spoken: "أريد اللعب",
+        svg: makeSvg(`<circle cx="55" cy="55" r="28" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/><path d="M55 27 A28 28 0 0 1 83 55 L55 55 Z" fill="#facc15"/><path d="M27 55 A28 28 0 0 1 55 83 L55 55 Z" fill="#f87171"/><circle cx="55" cy="55" r="7" fill="#ffffff"/>`, "#f0f9ff")
+      },
+      {
+        id: "start_task",
+        label: "ابدأي المهمة",
+        spoken: "ابدأي المهمة",
+        svg: makeSvg(`<circle cx="55" cy="55" r="28" fill="#10b981" stroke="#047857" stroke-width="3"/><polygon points="47,40 70,55 47,70" fill="#ffffff"/>`, "#ecfdf5")
+      },
+      {
+        id: "end_task",
+        label: "أنتهت المهمة",
+        spoken: "أنتهت المهمة",
+        svg: makeSvg(`<circle cx="55" cy="55" r="28" fill="#22c55e" stroke="#15803d" stroke-width="3"/><polyline points="40,56 51,67 72,44" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, "#f0fdf4")
+      },
+      {
+        id: "help",
+        label: "ساعديني",
+        spoken: "ساعديني",
+        svg: makeSvg(`<circle cx="55" cy="55" r="28" fill="#f97316" stroke="#c2410c" stroke-width="3"/><path d="M55 34 V58" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><circle cx="55" cy="70" r="4" fill="#ffffff"/>`, "#fff7ed")
+      },
+      {
+        id: "pain",
+        label: "أنا أتألم",
+        spoken: "أنا أتألم",
+        svg: makeSvg(`<circle cx="55" cy="55" r="28" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/><path d="M40 46 L48 52 L40 58 M70 46 L62 52 L70 58" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M42 70 Q55 60 68 70" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>`, "#fef2f2")
+      }
+    ];
+
+    const EMOTION_CARDS = [
+      {
+        id: "sad",
+        label: "حزينة",
+        spoken: "أنا حزينة",
+        svg: makeSvg(`<circle cx="55" cy="55" r="30" fill="#93c5fd" stroke="#2563eb" stroke-width="3"/><circle cx="44" cy="48" r="4" fill="#1e293b"/><circle cx="66" cy="48" r="4" fill="#1e293b"/><path d="M42 68 Q55 56 68 68" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M42 54 Q39 62 42 66" stroke="#3b82f6" stroke-width="3" fill="none" stroke-linecap="round"/>`, "#eff6ff")
+      },
+      {
+        id: "angry",
+        label: "غضبانة",
+        spoken: "أنا غضبانة",
+        svg: makeSvg(`<circle cx="55" cy="55" r="30" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/><line x1="36" y1="41" x2="50" y2="47" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/><line x1="74" y1="41" x2="60" y2="47" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/><circle cx="45" cy="51" r="3.5" fill="#7f1d1d"/><circle cx="65" cy="51" r="3.5" fill="#7f1d1d"/><path d="M42 68 Q55 58 68 68" stroke="#7f1d1d" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, "#fef2f2")
+      },
+      {
+        id: "happy",
+        label: "سعيدة",
+        spoken: "أنا سعيدة",
+        svg: makeSvg(`<circle cx="55" cy="55" r="30" fill="#fde047" stroke="#eab308" stroke-width="3"/><circle cx="44" cy="48" r="4" fill="#1e293b"/><circle cx="66" cy="48" r="4" fill="#1e293b"/><path d="M41 62 Q55 75 69 62" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, "#fefce8")
+      }
+    ];
+
+    const CAUSE_CARDS = [
+      {
+        id: "cause_break",
+        label: "أريد استراحة",
+        spoken: "أريد استراحة",
+        svg: makeSvg(`<rect x="26" y="34" width="58" height="42" rx="10" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3"/><path d="M40 55 H70" stroke="#4c1d95" stroke-width="4" stroke-linecap="round"/>`, "#f5f3ff")
+      },
+      {
+        id: "cause_noise",
+        label: "الصوت عالٍ",
+        spoken: "الصوت عالٍ",
+        svg: makeSvg(`<polygon points="28,44 44,44 60,30 60,80 44,66 28,66" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/><path d="M70 42 Q80 55 70 68" stroke="#ea580c" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, "#fff7ed")
+      },
+      {
+        id: "cause_hungry",
+        label: "جائعة أو عطشانة",
+        spoken: "أنا جائعة أو عطشانة",
+        svg: makeSvg(`<rect x="38" y="30" width="34" height="50" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/><rect x="42" y="48" width="26" height="28" rx="4" fill="#38bdf8"/>`, "#f0f9ff")
+      },
+      {
+        id: "cause_bored",
+        label: "أشعر بالملل",
+        spoken: "أشعر بالملل",
+        svg: makeSvg(`<circle cx="55" cy="55" r="26" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><line x1="42" y1="64" x2="68" y2="64" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>`, "#f8fafc")
+      }
+    ];
+
+    const BATHROOM_STEPS = [
+      {
+        id: "bath_1",
+        stepNumber: 1,
+        label: "أحتاج الحمام",
+        spoken: "الخطوة الأولى: أحتاج الحمام",
+        svg: makeSvg(`<rect x="28" y="24" width="54" height="62" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><circle cx="55" cy="46" r="10" fill="#2563eb"/><path d="M38 74 Q55 60 72 74" fill="#60a5fa"/>`, "#eff6ff")
+      },
+      {
+        id: "bath_2",
+        stepNumber: 2,
+        label: "التوجه إلى الحمام",
+        spoken: "الخطوة الثانية: التوجه إلى الحمام",
+        svg: makeSvg(`<path d="M32 55 H72" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/><polyline points="58,41 72,55 58,69" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, "#f0f9ff")
+      },
+      {
+        id: "bath_3",
+        stepNumber: 3,
+        label: "نزع الثياب",
+        spoken: "الخطوة الثالثة: نزع الثياب",
+        svg: makeSvg(`<path d="M36 32 L55 24 L74 32 L68 50 L62 46 V78 H48 V46 L42 50 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>`, "#fefce8")
+      },
+      {
+        id: "bath_4",
+        stepNumber: 4,
+        label: "استخدام المرحاض",
+        spoken: "الخطوة الرابعة: استخدام المرحاض",
+        svg: makeSvg(`<rect x="44" y="24" width="26" height="24" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/><path d="M32 48 H74 V62 Q74 78 55 78 Q36 78 36 62 Z" fill="#ffffff" stroke="#475569" stroke-width="3"/>`, "#f8fafc")
+      },
+      {
+        id: "bath_5",
+        stepNumber: 5,
+        label: "الغسل والتنظيف",
+        spoken: "الخطوة الخامسة: الغسل والتنظيف",
+        svg: makeSvg(`<path d="M55 28 Q70 50 70 64 A15 15 0 0 1 40 64 Q40 50 55 28 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>`, "#f0f9ff")
+      },
+      {
+        id: "bath_6",
+        stepNumber: 6,
+        label: "ارتداء الملابس",
+        spoken: "الخطوة السادسة: ارتداء الملابس",
+        svg: makeSvg(`<path d="M34 34 L55 24 L76 34 L70 52 L64 48 V80 H46 V48 L40 52 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>`, "#f0fdf4")
+      },
+      {
+        id: "bath_7",
+        stepNumber: 7,
+        label: "سحب السيفون",
+        spoken: "الخطوة السابعة: سحب السيفون",
+        svg: makeSvg(`<rect x="40" y="24" width="30" height="32" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="3"/><circle cx="55" cy="36" r="5" fill="#2563eb"/><path d="M55 41 V68" stroke="#334155" stroke-width="3.5"/>`, "#f1f5f9")
+      },
+      {
+        id: "bath_8",
+        stepNumber: 8,
+        label: "غسل اليدين",
+        spoken: "الخطوة الثامنة: غسل اليدين",
+        svg: makeSvg(`<path d="M32 30 H62 V42" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="52" r="4" fill="#38bdf8"/><circle cx="56" cy="64" r="4" fill="#38bdf8"/><path d="M34 78 H76" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>`, "#eff6ff")
+      },
+      {
+        id: "bath_9",
+        stepNumber: 9,
+        label: "الانتهاء",
+        spoken: "الخطوة التاسعة: الانتهاء والعودة بنجاح",
+        svg: makeSvg(`<circle cx="55" cy="55" r="28" fill="#16a34a" stroke="#14532d" stroke-width="3"/><polyline points="39,56 51,68 73,43" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, "#f0fdf4")
+      }
+    ];
+
+    const ALL_CARDS = [...CLASSROOM_CARDS, ...EMOTION_CARDS, ...CAUSE_CARDS, ...BATHROOM_STEPS];
+
+    let speechRate = 0.76;
+    let sentenceItems = [];
+    let recordings = {};
+    let activeRecorder = null;
+    let recordedChunks = [];
+    let recordingTargetId = null;
+    let breathTimer = null;
+    let breathStep = 0;
+
+    function loadEmbeddedRecordings() {
+      try {
+        const el = document.getElementById("embedded-recordings-data");
+        if (el && el.textContent.trim()) {
+          const parsed = JSON.parse(el.textContent.trim());
+          if (parsed && typeof parsed === "object") {
+            recordings = { ...parsed };
+          }
+        }
+      } catch (e) {
+        recordings = {};
+      }
+      updateRecordedBadge();
+    }
+
+    function updateRecordedBadge() {
+      const count = Object.keys(recordings).filter((k) => Boolean(recordings[k])).length;
+      const badge = document.getElementById("recordedCountBadge");
+      if (badge) {
+        badge.textContent = "الأصوات المسجلة: " + toArabicDigits(count);
+      }
+    }
+
+    function speakText(text, cardId = null) {
+      if (cardId && recordings[cardId]) {
+        const audio = new Audio(recordings[cardId]);
+        audio.play().catch(() => speakFallback(text));
+        return;
+      }
+      speakFallback(text);
+    }
+
+    function speakFallback(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ar-SA";
+      utter.rate = speechRate;
+      const voices = window.speechSynthesis.getVoices();
+      const arabicVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ar"));
+      if (arabicVoice) utter.voice = arabicVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSentence() {
+      if (!sentenceItems.length) {
+        speakText("اختاري بطاقات لتكوين جملة");
+        return;
+      }
+      const fullText = sentenceItems.map((item) => item.spoken || item.label).join(" ");
+      speakText(fullText);
+    }
+
+    function clearSentence() {
+      sentenceItems = [];
+      renderSentenceStrip();
+    }
+
+    function callTeacher() {
+      speakText("أحتاج إلى المعلمة");
+    }
+
+    function addToSentence(card) {
+      sentenceItems.push(card);
+      renderSentenceStrip();
+      speakText(card.spoken || card.label, card.id);
+    }
+
+    function renderSentenceStrip() {
+      const container = document.getElementById("stripWords");
+      if (!sentenceItems.length) {
+        container.innerHTML = `<p class="strip-placeholder">اضغطي على البطاقات لتكوين جملة ونطقها معاً</p>`;
+        return;
+      }
+      container.innerHTML = sentenceItems
+        .map(
+          (item, idx) => `<div class="strip-chip">
+            <span>${item.label}</span>
+            <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="removeChip(${idx})" aria-label="حذف">✕</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function removeChip(index) {
+      sentenceItems.splice(index, 1);
+      renderSentenceStrip();
+    }
+
+    function renderCardGrid(targetId, cards, isBathroom = false) {
+      const grid = document.getElementById(targetId);
+      grid.innerHTML = cards
+        .map((card) => {
+          const hasVoice = Boolean(recordings[card.id]);
+          const numBadge = isBathroom
+            ? `<span class="step-num">${toArabicDigits(card.stepNumber)}</span>`
+            : "";
+          const voiceTag = hasVoice ? `<span class="voice-badge">صوت مسجل</span>` : "";
+          return `<div class="pecs-card" onclick="onCardClick('${card.id}')">
+            ${numBadge}
+            <div class="card-visual">${card.svg}</div>
+            <div class="card-title">${card.label}</div>
+            ${voiceTag}
+          </div>`;
+        })
+        .join("");
+    }
+
+    function onCardClick(cardId) {
+      const card = ALL_CARDS.find((c) => c.id === cardId);
+      if (!card) return;
+      if (card.stepNumber) {
+        document.getElementById("bathroomStatusText").textContent =
+          `الخطوة الحالية: ${toArabicDigits(card.stepNumber)} من ${toArabicDigits(BATHROOM_STEPS.length)}`;
+        speakText(card.spoken || card.label, card.id);
+        return;
+      }
+      addToSentence(card);
+    }
+
+    function resetBathroomSteps() {
+      document.getElementById("bathroomStatusText").textContent =
+        `الخطوة الحالية: ${toArabicDigits(1)} من ${toArabicDigits(BATHROOM_STEPS.length)}`;
+      speakText("البدء من الخطوة الأولى");
+    }
+
+    function switchTab(tabName) {
+      ["classroom", "emotions", "bathroom"].forEach((t) => {
+        document.getElementById("panel-" + t).style.display = t === tabName ? "block" : "none";
+        document.getElementById("tab-" + t).classList.toggle("active", t === tabName);
+      });
+    }
+
+    function toggleBreathing() {
+      const circle = document.getElementById("breathCircle");
+      const text = document.getElementById("breathText");
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        circle.classList.remove("expand");
+        circle.textContent = "استعدي";
+        text.textContent = "تنفسي ببطء وهدوء";
+        return;
+      }
+      breathStep = 0;
+      const runCycle = () => {
+        if (breathStep % 2 === 0) {
+          circle.classList.add("expand");
+          circle.textContent = "شهيق";
+          text.textContent = "خذي نفساً عميقاً وهادئاً";
+        } else {
+          circle.classList.remove("expand");
+          circle.textContent = "زفير";
+          text.textContent = "أخرجي الهواء ببطء";
+        }
+        breathStep += 1;
+      };
+      runCycle();
+      breathTimer = setInterval(runCycle, 4000);
+    }
+
+    function openSettingsModal() {
+      renderRecorderList();
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      stopActiveRecording();
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function updateRate(val) {
+      speechRate = Number(val);
+      document.getElementById("rateValue").textContent = speechRate.toFixed(2);
+    }
+
+    function testSampleVoice() {
+      speakText("أهلاً بكِ يا زهراء");
+    }
+
+    function renderRecorderList() {
+      const list = document.getElementById("recorderList");
+      list.innerHTML = ALL_CARDS.map((card) => {
+        const isRec = recordingTargetId === card.id;
+        const saved = Boolean(recordings[card.id]);
+        return `<div class="rec-row">
+          <div>
+            <strong>${card.label}</strong>
+            ${saved ? `<span class="voice-badge">محفوظ</span>` : `<span style="color:#64748b;font-size:0.82rem;">غير مسجل</span>`}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${
+              isRec
+                ? `<button type="button" class="btn btn-danger" onclick="stopActiveRecording()">⏹ إيقاف</button>`
+                : `<button type="button" class="btn btn-primary" onclick="startRecording('${card.id}')">🎙️ تسجيل</button>`
+            }
+            ${
+              saved
+                ? `<button type="button" class="btn btn-soft" onclick="speakText('${card.spoken || card.label}', '${card.id}')">▶ استماع</button>
+                   <button type="button" class="btn btn-danger" onclick="deleteRecording('${card.id}')">حذف</button>`
+                : ""
+            }
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function startRecording(cardId) {
+      stopActiveRecording();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("المتصفح لا يدعم تسجيل الصوت المباشر.");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        recordingTargetId = cardId;
+        activeRecorder = new MediaRecorder(stream);
+        activeRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        activeRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: activeRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            recordings[cardId] = reader.result;
+            recordingTargetId = null;
+            activeRecorder = null;
+            stream.getTracks().forEach((t) => t.stop());
+            updateRecordedBadge();
+            renderAllGrids();
+            renderRecorderList();
+          };
+          reader.readAsDataURL(blob);
+        };
+        activeRecorder.start();
+        renderRecorderList();
+      } catch (err) {
+        alert("يرجى السماح باستخدام الميكروفون لتسجيل الصوت.");
+      }
+    }
+
+    function stopActiveRecording() {
+      if (activeRecorder && activeRecorder.state !== "inactive") {
+        activeRecorder.stop();
+      }
+    }
+
+    function deleteRecording(cardId) {
+      delete recordings[cardId];
+      updateRecordedBadge();
+      renderAllGrids();
+      renderRecorderList();
+    }
+
+    function exportEmbeddedHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const dataScript = clone.querySelector("#embedded-recordings-data");
+      if (dataScript) {
+        dataScript.textContent = JSON.stringify(recordings);
+      }
+      const modal = clone.querySelector("#settingsModal");
+      if (modal) {
+        modal.classList.remove("open");
+      }
+      const htmlString = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "عالم_زهراء_الناطق_بصوتي.html";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAllGrids() {
+      renderCardGrid("classroomGrid", CLASSROOM_CARDS, false);
+      renderCardGrid("emotionsGrid", EMOTION_CARDS, false);
+      renderCardGrid("causesGrid", CAUSE_CARDS, false);
+      renderCardGrid("bathroomGrid", BATHROOM_STEPS, true);
+    }
+
+    loadEmbeddedRecordings();
+    renderAllGrids();
+    renderSentenceStrip();
+  </script>
+</body>
+</html>
